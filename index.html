@@ -25,11 +25,54 @@
       margin: 0;
       color: #dceaf6;
       background:
-        radial-gradient(circle at 14% 12%, rgba(45, 168, 218, .18), transparent 22rem),
-        radial-gradient(circle at 86% 38%, rgba(230, 174, 70, .10), transparent 19rem),
+        radial-gradient(circle at 14% 12%, rgba(45, 168, 218, .22), transparent 22rem),
+        radial-gradient(circle at 86% 38%, rgba(230, 174, 70, .14), transparent 19rem),
         linear-gradient(145deg, #071524 0%, #0b2440 48%, #09192d 100%);
       font-family: "Noto Kufi Arabic", "Geeza Pro", "Tahoma", Arial, sans-serif;
       overflow-x: hidden;
+      background-size: 100% 100%, 100% 100%, 240% 240%;
+      animation: backgroundShift 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes backgroundShift {
+      0% { background-position: 0 0, 0 0, 0% 20%; }
+      50% { background-position: 0 0, 0 0, 100% 55%; }
+      100% { background-position: 0 0, 0 0, 35% 100%; }
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: 0;
+      width: 28rem;
+      height: 28rem;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(8px);
+      opacity: .12;
+    }
+
+    body::before {
+      top: -12rem;
+      right: -10rem;
+      background: #49bde8;
+      animation: orbRight 18s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      bottom: -16rem;
+      left: -12rem;
+      background: #e6ae46;
+      animation: orbLeft 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbRight {
+      to { transform: translate(-5rem, 11rem) scale(1.18); }
+    }
+
+    @keyframes orbLeft {
+      to { transform: translate(8rem, -10rem) scale(.82); }
     }
 
     .arabic-pattern {
@@ -69,6 +112,11 @@
     .shape:nth-child(3) { left: 7%; top: 52%; color: rgba(230, 174, 70, .16); animation-delay: -7s; }
     .shape:nth-child(4) { left: 20%; bottom: 18%; color: rgba(96, 190, 232, .12); animation-delay: -2s; animation-duration: 18s; }
     .shape:nth-child(5) { right: 48%; top: 8%; font-size: 42px; animation-delay: -9s; }
+    .shape:nth-child(6) { right: 12%; bottom: 24%; width: 82px; height: 82px; border: 2px solid rgba(119, 203, 239, .16); border-radius: 26px; transform: rotate(25deg); animation-duration: 20s; animation-delay: -6s; }
+    .shape:nth-child(7) { left: 12%; top: 12%; width: 64px; height: 64px; border: 2px solid rgba(230, 174, 70, .16); border-radius: 50%; animation-duration: 17s; animation-delay: -11s; }
+    .shape:nth-child(8) { right: 36%; top: 48%; width: 18px; height: 18px; border-radius: 50%; background: rgba(255, 217, 128, .34); box-shadow: 0 0 26px rgba(255, 217, 128, .48); animation-duration: 13s; }
+    .shape:nth-child(9) { left: 42%; bottom: 5%; width: 52px; height: 52px; border: 2px solid rgba(255, 255, 255, .10); clip-path: polygon(50% 0%, 100% 100%, 0% 100%); animation-duration: 19s; animation-delay: -5s; }
+    .shape:nth-child(10) { right: 3%; top: 64%; font-size: 42px; animation-duration: 15s; animation-delay: -8s; }
 
     @keyframes patternDrift {
       from { background-position: 0 0, 0 0; }
@@ -469,6 +517,7 @@
       color: #8ea7ba;
       border-top: 1px solid rgba(255, 255, 255, .08);
       font-size: 13px;
+      letter-spacing: 1.2px;
     }
 
     @media (max-width: 900px) {
@@ -534,6 +583,11 @@
     <span class="shape">ب</span>
     <span class="shape">ن</span>
     <span class="shape">♥</span>
+    <span class="shape"></span>
+    <span class="shape"></span>
+    <span class="shape"></span>
+    <span class="shape"></span>
+    <span class="shape">★</span>
   </div>
 
   <header class="topbar">
@@ -630,6 +684,6 @@
     </section>
   </main>
 
-  <footer>اليوم العالمي للغة العربية · 18 ديسمبر</footer>
+  <footer>Designed by Mohab · اليوم العالمي للغة العربية · 18 ديسمبر</footer>
 </body>
 </html>
