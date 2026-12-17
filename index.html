@@ -25,34 +25,11 @@
       margin: 0;
       color: #dceaf6;
       background:
-        radial-gradient(circle at 14% 12%, rgba(45, 168, 218, .28), transparent 24rem),
-        radial-gradient(circle at 86% 38%, rgba(230, 174, 70, .18), transparent 21rem),
+        radial-gradient(circle at 14% 12%, rgba(45, 168, 218, .22), transparent 24rem),
+        radial-gradient(circle at 86% 38%, rgba(230, 174, 70, .14), transparent 21rem),
         linear-gradient(145deg, #07121f 0%, #102d4a 48%, #09182b 100%);
       font-family: "Noto Kufi Arabic", "Geeza Pro", "Tahoma", Arial, sans-serif;
       overflow-x: hidden;
-      background-size: 100% 100%, 100% 100%, 280% 280%;
-      animation: backgroundShift 18s ease-in-out infinite alternate;
-    }
-
-    @keyframes backgroundShift {
-      0% { background-position: 0 0, 0 0, 0% 20%; filter: hue-rotate(-3deg); }
-      50% { background-position: 0 0, 0 0, 100% 55%; filter: hue-rotate(7deg); }
-      100% { background-position: 0 0, 0 0, 35% 100%; filter: hue-rotate(-2deg); }
-    }
-
-    #cosmos {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      opacity: .85;
-    }
-
-    body::selection {
-      background: rgba(119, 203, 239, .32);
-      color: #fff;
     }
 
     body::before,
@@ -72,22 +49,12 @@
       top: -12rem;
       right: -10rem;
       background: #49bde8;
-      animation: orbRight 18s ease-in-out infinite alternate;
     }
 
     body::after {
       bottom: -16rem;
       left: -12rem;
       background: #e6ae46;
-      animation: orbLeft 22s ease-in-out infinite alternate;
-    }
-
-    @keyframes orbRight {
-      to { transform: translate(-5rem, 11rem) scale(1.18); }
-    }
-
-    @keyframes orbLeft {
-      to { transform: translate(8rem, -10rem) scale(.82); }
     }
 
     .arabic-pattern {
@@ -100,7 +67,6 @@
         linear-gradient(30deg, transparent 48%, #78a8c2 49%, #78a8c2 51%, transparent 52%),
         linear-gradient(150deg, transparent 48%, #78a8c2 49%, #78a8c2 51%, transparent 52%);
       background-size: 46px 46px;
-      animation: patternDrift 18s linear infinite;
     }
 
     .floating-shapes {
@@ -119,30 +85,18 @@
       font-size: 58px;
       font-weight: 900;
       text-shadow: 0 12px 30px rgba(0, 0, 0, .22);
-      animation: floatShape 12s ease-in-out infinite;
     }
 
-    .shape:nth-child(1) { right: 5%; top: 18%; color: rgba(230, 174, 70, .20); animation-duration: 14s; }
-    .shape:nth-child(2) { right: 28%; bottom: 8%; color: rgba(96, 190, 232, .14); animation-delay: -4s; animation-duration: 16s; }
-    .shape:nth-child(3) { left: 7%; top: 52%; color: rgba(230, 174, 70, .16); animation-delay: -7s; }
-    .shape:nth-child(4) { left: 20%; bottom: 18%; color: rgba(96, 190, 232, .12); animation-delay: -2s; animation-duration: 18s; }
-    .shape:nth-child(5) { right: 48%; top: 8%; font-size: 42px; animation-delay: -9s; }
-    .shape:nth-child(6) { right: 12%; bottom: 24%; width: 82px; height: 82px; border: 2px solid rgba(119, 203, 239, .16); border-radius: 26px; transform: rotate(25deg); animation-duration: 20s; animation-delay: -6s; }
-    .shape:nth-child(7) { left: 12%; top: 12%; width: 64px; height: 64px; border: 2px solid rgba(230, 174, 70, .16); border-radius: 50%; animation-duration: 17s; animation-delay: -11s; }
-    .shape:nth-child(8) { right: 36%; top: 48%; width: 18px; height: 18px; border-radius: 50%; background: rgba(255, 217, 128, .34); box-shadow: 0 0 26px rgba(255, 217, 128, .48); animation-duration: 13s; }
-    .shape:nth-child(9) { left: 42%; bottom: 5%; width: 52px; height: 52px; border: 2px solid rgba(255, 255, 255, .10); clip-path: polygon(50% 0%, 100% 100%, 0% 100%); animation-duration: 19s; animation-delay: -5s; }
-    .shape:nth-child(10) { right: 3%; top: 64%; font-size: 42px; animation-duration: 15s; animation-delay: -8s; }
-
-    @keyframes patternDrift {
-      from { background-position: 0 0, 0 0; }
-      to { background-position: 46px 46px, -46px 46px; }
-    }
-
-    @keyframes floatShape {
-      0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); }
-      35% { transform: translate3d(18px, -28px, 0) rotate(6deg); }
-      70% { transform: translate3d(-12px, 18px, 0) rotate(-1deg); }
-    }
+    .shape:nth-child(1) { right: 5%; top: 18%; color: rgba(230, 174, 70, .20); }
+    .shape:nth-child(2) { right: 28%; bottom: 8%; color: rgba(96, 190, 232, .14); }
+    .shape:nth-child(3) { left: 7%; top: 52%; color: rgba(230, 174, 70, .16); }
+    .shape:nth-child(4) { left: 20%; bottom: 18%; color: rgba(96, 190, 232, .12); }
+    .shape:nth-child(5) { right: 48%; top: 8%; font-size: 42px; }
+    .shape:nth-child(6) { right: 12%; bottom: 24%; width: 82px; height: 82px; border: 2px solid rgba(119, 203, 239, .16); border-radius: 26px; transform: rotate(25deg); }
+    .shape:nth-child(7) { left: 12%; top: 12%; width: 64px; height: 64px; border: 2px solid rgba(230, 174, 70, .16); border-radius: 50%; }
+    .shape:nth-child(8) { right: 36%; top: 48%; width: 18px; height: 18px; border-radius: 50%; background: rgba(255, 217, 128, .34); box-shadow: 0 0 26px rgba(255, 217, 128, .48); }
+    .shape:nth-child(9) { left: 42%; bottom: 5%; width: 52px; height: 52px; border: 2px solid rgba(255, 255, 255, .10); clip-path: polygon(50% 0%, 100% 100%, 0% 100%); }
+    .shape:nth-child(10) { right: 3%; top: 64%; font-size: 42px; }
 
     main, .topbar, footer { position: relative; z-index: 1; }
 
@@ -248,24 +202,6 @@
       opacity: .65;
     }
 
-    .hero-word {
-      display: inline-block;
-      animation: letterDance 4.8s ease-in-out infinite;
-      animation-delay: calc(var(--i, 0) * 90ms);
-      transform-origin: center bottom;
-    }
-
-    h1 > span {
-      animation: letterDance 4.8s ease-in-out infinite;
-      animation-delay: 450ms;
-    }
-
-    @keyframes letterDance {
-      0%, 100% { transform: translateY(0) rotate(0); text-shadow: 0 0 0 transparent; }
-      42% { transform: translateY(-5px) rotate(.7deg); text-shadow: 0 8px 22px rgba(119, 203, 239, .18); }
-      68% { transform: translateY(2px) rotate(-.4deg); }
-    }
-
     .intro {
       max-width: 590px;
       margin: 20px 0 26px;
@@ -316,19 +252,10 @@
       transform: rotate(1deg);
     }
 
-    .video-frame {
-      animation: heroFloat 5s ease-in-out infinite;
-    }
-
     .video-frame video {
       aspect-ratio: 720 / 898;
       max-height: 620px;
       object-fit: cover;
-    }
-
-    @keyframes heroFloat {
-      0%, 100% { transform: rotate(1deg) translateY(0); }
-      50% { transform: rotate(-1deg) translateY(-10px); }
     }
 
     .video-frame::before, .video-frame::after {
@@ -456,19 +383,12 @@
       backdrop-filter: blur(16px);
       box-shadow: 0 16px 36px rgba(0, 0, 0, .14);
       transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-      animation: cardFloat 7s ease-in-out infinite;
-      animation-delay: calc(var(--card-i, 0) * -1.1s);
     }
 
     .word-card:hover {
       transform: translateY(-8px) scale(1.015);
       border-color: rgba(119, 203, 239, .28);
       box-shadow: 0 24px 48px rgba(0, 0, 0, .25), 0 0 30px rgba(119, 203, 239, .08);
-    }
-
-    @keyframes cardFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
     }
 
     .word-icon {
@@ -634,7 +554,6 @@
   </style>
 </head>
 <body>
-  <canvas id="cosmos" aria-hidden="true"></canvas>
   <div class="arabic-pattern" aria-hidden="true"></div>
   <div class="floating-shapes" aria-hidden="true">
     <span class="shape">ع</span>
@@ -673,7 +592,7 @@
       </div>
 
       <div class="video-frame">
-        <video controls muted loop autoplay playsinline preload="metadata" poster="poster.jpg">
+        <video controls muted playsinline preload="none" poster="poster.jpg">
           <source src="VID-20261217-WA0017.mp4" type="video/mp4">
           متصفحك لا يدعم تشغيل الفيديو.
         </video>
@@ -731,7 +650,7 @@
     </section>
 
     <section class="stars-celebration" aria-label="احتفال قاعة النجوم">
-      <video class="stars-video" controls playsinline preload="metadata">
+      <video class="stars-video" controls playsinline preload="none">
         <source src="lv_0_20261217171708.mp4" type="video/mp4">
         متصفحك لا يدعم تشغيل الفيديو.
       </video>
@@ -745,100 +664,5 @@
 
   <footer>Designed by Mohab · اليوم العالمي للغة العربية · 18 ديسمبر</footer>
 
-  <script>
-    (() => {
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      const heading = document.querySelector("h1");
-      if (heading) {
-        let index = 0;
-        heading.childNodes.forEach((node) => {
-          if (node.nodeType !== Node.TEXT_NODE) return;
-          const fragment = document.createDocumentFragment();
-          node.textContent.split(/(\s+)/).forEach((part) => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) {
-              fragment.appendChild(document.createTextNode(part));
-              return;
-            }
-            const word = document.createElement("span");
-            word.className = "hero-word";
-            word.style.setProperty("--i", index++);
-            word.textContent = part;
-            fragment.appendChild(word);
-          });
-          node.replaceWith(fragment);
-        });
-      }
-
-      document.querySelectorAll(".word-card").forEach((card, index) => {
-        card.style.setProperty("--card-i", index);
-      });
-
-      if (reduceMotion) return;
-
-      const canvas = document.getElementById("cosmos");
-      const context = canvas.getContext("2d");
-      const letters = ["ع", "ب", "ت", "أ", "ن", "م", "ر", "س", "ل", "★"];
-      const particles = [];
-      let width = 0;
-      let height = 0;
-      let dpr = 1;
-
-      function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        canvas.style.width = width + "px";
-        canvas.style.height = height + "px";
-        context.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const count = Math.min(34, Math.max(18, Math.floor(width / 38)));
-        particles.length = 0;
-        for (let i = 0; i < count; i++) {
-          particles.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            vx: (Math.random() - .5) * .12,
-            vy: -.08 - Math.random() * .16,
-            size: 10 + Math.random() * 16,
-            alpha: .08 + Math.random() * .16,
-            phase: Math.random() * Math.PI * 2,
-            letter: letters[Math.floor(Math.random() * letters.length)]
-          });
-        }
-      }
-
-      function draw(time) {
-        context.clearRect(0, 0, width, height);
-        particles.forEach((particle) => {
-          particle.x += particle.vx;
-          particle.y += particle.vy;
-          particle.phase += .012;
-          if (particle.y < -30) particle.y = height + 30;
-          if (particle.x < -30) particle.x = width + 30;
-          if (particle.x > width + 30) particle.x = -30;
-
-          const pulse = .7 + Math.sin(particle.phase) * .3;
-          context.save();
-          context.globalAlpha = particle.alpha * pulse;
-          context.fillStyle = particle.letter === "★" ? "#ffd980" : "#9edcf5";
-          context.font = `700 ${particle.size}px Tahoma, Arial`;
-          context.textAlign = "center";
-          context.textBaseline = "middle";
-          context.shadowBlur = particle.letter === "★" ? 18 : 8;
-          context.shadowColor = context.fillStyle;
-          context.fillText(particle.letter, particle.x, particle.y);
-          context.restore();
-        });
-        requestAnimationFrame(draw);
-      }
-
-      window.addEventListener("resize", resize);
-      resize();
-      requestAnimationFrame(draw);
-    })();
-  </script>
 </body>
 </html>
