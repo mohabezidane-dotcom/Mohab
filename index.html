@@ -33,9 +33,10 @@
       inset: -20%;
       z-index: -3;
       background:
-        radial-gradient(circle at 72% 28%, rgba(178, 13, 24, .14), transparent 18%),
-        radial-gradient(circle at 18% 82%, rgba(130, 8, 16, .12), transparent 22%),
-        linear-gradient(135deg, #080809 0%, #111113 48%, #060607 100%);
+        radial-gradient(circle at 72% 28%, rgba(178, 13, 24, .28), transparent 18%),
+        radial-gradient(circle at 18% 82%, rgba(130, 8, 16, .22), transparent 22%),
+        radial-gradient(circle at 50% 50%, rgba(55, 57, 62, .16), transparent 34%),
+        linear-gradient(135deg, #020203 0%, #101012 48%, #050506 100%);
       animation: drift 16s ease-in-out infinite alternate;
     }
 
@@ -59,7 +60,73 @@
     .background::after {
       background:
         repeating-linear-gradient(115deg, transparent 0 110px, rgba(255,255,255,.018) 111px 112px),
+        repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.012) 4px),
         radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,.78) 78%);
+    }
+
+    .embers {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .embers i {
+      position: absolute;
+      bottom: -24px;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #ef4a43;
+      box-shadow: 0 0 12px #ef1b24;
+      opacity: 0;
+      animation: ember 10s linear infinite;
+    }
+
+    .embers i:nth-child(1) { left: 8%; animation-delay: -2s; }
+    .embers i:nth-child(2) { left: 19%; animation-delay: -7s; }
+    .embers i:nth-child(3) { left: 34%; animation-delay: -4s; }
+    .embers i:nth-child(4) { left: 47%; animation-delay: -9s; }
+    .embers i:nth-child(5) { left: 61%; animation-delay: -1s; }
+    .embers i:nth-child(6) { left: 76%; animation-delay: -6s; }
+    .embers i:nth-child(7) { left: 91%; animation-delay: -3s; }
+
+    .opening-warning {
+      position: fixed;
+      z-index: 45;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle, rgba(70,5,9,.22), transparent 28%),
+        #020203;
+      animation: warningOut 1.2s 3.2s ease forwards;
+      pointer-events: none;
+    }
+
+    .opening-warning.hidden { display: none; }
+
+    .opening-warning h2 {
+      max-width: 900px;
+      margin: 0;
+      text-align: center;
+      color: #ede7dc;
+      font: 900 clamp(34px, 7vw, 88px)/1.25 Georgia, "Times New Roman", serif;
+      letter-spacing: -.04em;
+      text-shadow: 0 0 34px rgba(239,27,36,.22);
+      animation: warningText 3.2s ease both;
+    }
+
+    .opening-warning h2::after {
+      content: "";
+      display: block;
+      width: 100px;
+      height: 3px;
+      margin: 28px auto 0;
+      background: var(--red);
+      box-shadow: 0 0 20px rgba(239,27,36,.8);
     }
 
     .red-lines {
@@ -470,6 +537,23 @@
       to { transform: rotate(135deg) scale(.82); border-color: rgba(239,27,36,.55); }
     }
 
+    @keyframes ember {
+      0% { transform: translate3d(0, 0, 0) scale(.4); opacity: 0; }
+      12% { opacity: .8; }
+      100% { transform: translate3d(38px, -115vh, 0) scale(1.5); opacity: 0; }
+    }
+
+    @keyframes warningText {
+      0% { opacity: 0; filter: blur(14px); transform: scale(.96); }
+      18% { opacity: 1; filter: blur(0); }
+      78% { opacity: 1; }
+      100% { opacity: .15; filter: blur(3px); }
+    }
+
+    @keyframes warningOut {
+      to { opacity: 0; visibility: hidden; }
+    }
+
     @media (max-width: 600px) {
       .eyebrow { top: 18px; left: 18px; }
       .chapter { top: 18px; right: 18px; }
@@ -486,8 +570,12 @@
 </head>
 <body>
   <div class="background" aria-hidden="true"></div>
+  <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="red-lines" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="grain" aria-hidden="true"></div>
+  <div class="opening-warning" id="openingWarning" aria-hidden="true">
+    <h2>هناك من يملك سرًّا<br>ولن يتركك تعرفه بسهولة</h2>
+  </div>
 
   <main class="stage">
     <p class="eyebrow">THE UNKNOWN MESSAGE</p>
@@ -531,32 +619,35 @@
     const chapter = document.getElementById('chapter');
     const finalScreen = document.getElementById('final');
     const finalText = document.getElementById('finalText');
+    const openingWarning = document.getElementById('openingWarning');
+
+    window.setTimeout(() => openingWarning.classList.add('hidden'), 4400);
 
     const memories = [
       {
         number: 'I',
-        line: 'كان الأخ الأكبر دائمًا يبحث عن طريقه وحده.',
-        text: 'قبل المأساة، كانت العلاقة بينهم بسيطة ... أخ يعرف الطريق، وأخ يراه كنجم يضيء خلفه.'
+        line: 'كان الصمت أكبر من عمرهما.',
+        text: 'قبل أن تتحول العائلة إلى ذكرى، كان الأخان يملكان العالم كله... وإيتاتشي يعرف منذ البداية أن ذلك العالم لن يدوم.'
       },
       {
         number: 'II',
-        line: 'ليست كل القرارات تُصنع من مكان آمن.',
-        text: 'داخل العشيرة الكبرى، كان الثمن أعلى مما يمكن لولد أن يتحمله، وكانت الصمت ثمن البقاء.'
+        line: 'ليس كل وحش يظهر بصورة وحش.',
+        text: 'وقفت العشيرة عند حافة الحرب، وطلبوا من طفل أن يختار بين دم أخيه ودم قرية بأكملها. كان الاختيار دمًا في كلتا الحالتين.'
       },
       {
         number: 'III',
-        line: 'الحب أحيانًا يرتدي وجه الغضب.',
-        text: 'كل جرح تركه إيتاتشي كان جزءًا من سر حمله وحده، حتى لا يحمل ساسكي ثقلًا أكبر.'
+        line: 'الكره كان درعه الذي صنعه لإخويه.',
+        text: 'زرع إيتاتشي في أخيه الغضب، لا لأنه يكرهه، بل لأنه عرف أن الغضب وحده قد يبقيه حيًا حين يخون الجميع.'
       },
       {
         number: 'IV',
-        line: 'لم يكن الطريق الذي اختارته أنت، بل الطريق الذي فُرض عليه.',
-        text: 'دخل ساسكي في الظلام ليهزم من ظنه عدوه، بينما كان العدو الحقيقي أكبر وأخفى مما كان يتخيل.'
+        line: 'كل خطوة في الظلام كانت تقوده إلى الحقيقة.',
+        text: 'لم يطلب ساسكي الانتقام ليرجع أخاه إليه؛ كان يريد أن يبرر لنفسه كل الجراح التي حملها وحده منذ طفولته.'
       },
       {
         number: 'V',
-        line: 'المرآة لا تكذب؛ هي لا ترى إلا ما تخفيه.',
-        text: 'عندما عرف ساسكي الحقيقة، تغير كل شيء. لم يكتشف سرًا فقط، بل اكتشف كم كان الأخ يحب أخاه.'
+        line: 'المرآة أخبرت الحقيقة أخيرًا.',
+        text: 'لم يكن الشر هو الذي قاده؛ بل الحب المجهول، والسر الذي تحول إلى لعنة، والاخ الذي حمله وحده كي ينجو الصغير.'
       }
     ];
 
@@ -635,12 +726,25 @@
         envelope.classList.add('hidden');
         await wait(900);
         finalScreen.classList.add('show');
-        await typeText(finalText, 'أحيانًا لكي تفهم شخصًا، عليك أن تنظر إلى ما كان يخفيه وراءه.', 70);
+        playFinalSong();
+        await wait(1000);
+        await typeText(finalText, 'أحيانًا أخطر الآلهة لا يقاتلون… بل يضحون بصمت حتى يبتلعهم العالم.', 70);
       }
     });
 
     function wait(ms) {
       return new Promise(resolve => window.setTimeout(resolve, ms));
+    }
+
+    function playFinalSong() {
+      if (document.getElementById('finalSong')) return;
+      const song = document.createElement('audio');
+      song.id = 'finalSong';
+      song.src = 'Amr%20Diab%20Wayah%20%20%D8%B9%D9%85%D8%B1%D9%88%20%D8%AF%D9%8A%D8%A7%D8%A8%20%20-%20%20%D9%88%D9%8A%D8%A7%D9%87(M4A_128K).m4a';
+      song.preload = 'auto';
+      song.volume = 0.75;
+      document.body.appendChild(song);
+      song.play().catch(() => {});
     }
   </script>
 </body>
