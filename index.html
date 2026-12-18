@@ -56,21 +56,11 @@
         radial-gradient(circle, rgba(239,32,40,.5) 0 1px, transparent 1.5px);
       background-size: 89px 89px, 137px 137px;
       background-position: 0 0, 32px 41px;
-      animation: dust 20s linear infinite;
     }
 
     .world::after {
       content: "";
       background: radial-gradient(ellipse at center, transparent 32%, rgba(0,0,0,.72) 82%);
-    }
-
-    .grain {
-      position: fixed;
-      z-index: 30;
-      inset: 0;
-      opacity: .055;
-      pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
     }
 
     .stage {
@@ -187,14 +177,12 @@
       padding: 0;
       cursor: pointer;
       background: transparent;
-      filter: drop-shadow(0 32px 38px rgba(0,0,0,.72));
       transform-style: preserve-3d;
-      transition: transform .8s cubic-bezier(.2,.8,.2,1), filter .8s ease;
+      transition: transform .8s cubic-bezier(.2,.8,.2,1);
     }
 
     .envelope:hover {
       transform: translateY(-8px) rotate(-1deg);
-      filter: drop-shadow(0 38px 44px rgba(0,0,0,.78));
     }
 
     .env-back,
@@ -272,8 +260,10 @@
     }
 
     .paper {
-      position: absolute;
+      position: fixed;
       z-index: 10;
+      top: 50%;
+      left: 50%;
       width: min(520px, calc(100vw - 40px));
       height: min(650px, calc(100dvh - 70px));
       padding: 46px clamp(28px, 6vw, 68px);
@@ -290,7 +280,7 @@
         var(--paper);
       background-size: 18px 18px, 18px 18px, auto;
       box-shadow: 0 35px 70px rgba(0,0,0,.72);
-      transform: translateY(100px) scale(.74) rotateX(20deg);
+      transform: translate(-50%, -50%) scale(.74) rotateX(20deg);
       transform-origin: 50% 100%;
       transition:
         opacity .8s ease,
@@ -309,7 +299,7 @@
     .paper.show {
       opacity: 1;
       visibility: visible;
-      transform: translateY(0) scale(1) rotateX(0);
+      transform: translate(-50%, -50%) scale(1) rotateX(0);
       transition:
         opacity .8s ease,
         transform 1.15s cubic-bezier(.2,.8,.2,1),
@@ -318,7 +308,7 @@
 
     .paper.folded {
       opacity: 0;
-      transform: translateY(190px) scale(.55) rotateX(20deg);
+      transform: translate(-50%, -50%) scale(.55) rotateX(20deg);
     }
 
     .mirror {
@@ -343,49 +333,38 @@
       inset: -30%;
       background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.22) 46%, transparent 52%);
       transform: translateX(-70%);
-      animation: shimmer 4.5s ease-in-out infinite;
     }
 
     .mirror.zoom {
-      position: fixed;
-      z-index: 50;
-      width: 110vmax;
-      height: 110vmax;
-      max-width: none;
-      max-height: none;
-      left: 50%;
-      top: 50%;
-      margin: 0;
-      border: 0;
-      outline: 0;
-      border-radius: 50%;
-      transform: translate(-50%, -50%) scale(1.1);
-      background:
-        radial-gradient(circle at 62% 20%, rgba(255,255,255,.13), transparent 11%),
-        radial-gradient(circle, #24262a 0%, #101113 35%, #050506 68%, #000 100%);
-      box-shadow: none;
+      z-index: 11;
+      transform: scale(1.06);
     }
 
-    .memory {
-      position: absolute;
-      z-index: 2;
+    .memory-screen {
+      position: fixed;
+      z-index: 50;
       inset: 0;
       display: grid;
       place-items: center;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
       background:
         linear-gradient(90deg, rgba(239,32,40,.08) 1px, transparent 1px),
-        #050506;
+        radial-gradient(ellipse at center, #19191d, #050506 74%);
       background-size: 25% 100%;
-      transition: opacity .7s ease;
+      transition: opacity .55s ease, visibility 0s linear .55s;
     }
 
-    .mirror.zoom .memory { opacity: 1; }
+    .memory-screen.show {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .55s ease, visibility 0s;
+    }
 
     .memory-number {
       position: absolute;
-      top: 20%;
+      top: 22%;
       left: 50%;
       transform: translateX(-50%);
       color: rgba(255,255,255,.12);
@@ -484,7 +463,6 @@
       aspect-ratio: 1;
       border: 1px solid rgba(239,32,40,.28);
       transform: rotate(45deg);
-      animation: finalFrame 8s ease-in-out infinite alternate;
     }
 
     .final-content {
@@ -537,17 +515,26 @@
 
     [hidden] { display: none !important; }
 
-    @keyframes dust {
-      to { background-position: 89px 89px, -105px 178px; }
-    }
+    @media (max-width: 1100px) {
+      .opening-copy {
+        top: 17%;
+        right: 24px;
+        left: 24px;
+        max-width: none;
+        transform: none;
+        text-align: center;
+      }
 
-    @keyframes shimmer {
-      0%, 35% { transform: translateX(-70%); }
-      70%, 100% { transform: translateX(70%); }
-    }
+      .opening-copy p { margin-inline: auto; }
 
-    @keyframes finalFrame {
-      to { transform: rotate(135deg) scale(.82); border-color: rgba(239,32,40,.58); }
+      .envelope {
+        left: 50%;
+        bottom: max(66px, 9vh);
+        width: min(390px, 58vw);
+        transform: translateX(-50%);
+      }
+
+      .envelope:hover { transform: translateX(-50%) translateY(-8px); }
     }
 
     @media (max-width: 760px) {
@@ -557,30 +544,34 @@
       .progress i.active { width: 28px; }
       .chapter { bottom: 18px; left: 18px; }
 
-      .opening-copy {
-        right: 24px;
-        left: 24px;
-        top: 22%;
-        max-width: none;
-        transform: none;
-        text-align: center;
-      }
-
+      .opening-copy { top: 22%; }
       .opening-copy h1 { font-size: clamp(38px, 13vw, 58px); }
       .opening-copy p { max-width: 290px; margin-inline: auto; }
 
       .envelope {
-        left: 50%;
         bottom: 13%;
         width: min(300px, 78vw);
-        transform: translateX(-50%);
       }
 
-      .envelope:hover { transform: translateX(-50%) translateY(-8px); }
       .paper { height: calc(100dvh - 88px); padding-inline: 24px; }
       .mirror { width: min(210px, 55vw); margin-bottom: 24px; }
       .memory-line { bottom: 17%; width: 82vw; }
       .final h1 { font-size: clamp(34px, 10vw, 54px); }
+    }
+
+    @media (max-height: 650px) {
+      .opening-copy { top: 52px; }
+      .opening-copy span { margin-bottom: 8px; font-size: 9px; }
+      .opening-copy h1 { margin-bottom: 0; font-size: clamp(28px, 5vw, 36px); }
+      .opening-copy p { display: none; }
+      .envelope { bottom: 40px; width: min(280px, 42vw); }
+      .seal-hint { bottom: -30px; }
+      .paper { height: calc(100dvh - 24px); padding: 18px 24px; }
+      .mirror { width: min(130px, 32vw); margin: 4px auto 12px; border-width: 8px; }
+      .typed-text { min-height: 44px; margin-bottom: 12px; font-size: 14px; line-height: 1.55; }
+      .look-button { min-width: 170px; height: 44px; }
+      .memory-number { top: 10%; }
+      .memory-line { bottom: 12%; font-size: clamp(21px, 4vw, 36px); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -594,8 +585,6 @@
 </head>
 <body>
   <div class="world" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
-
   <main class="stage">
     <p class="brand">THE UNKNOWN MESSAGE</p>
     <div class="progress" id="progress" aria-label="تقدم القصة">
@@ -622,16 +611,16 @@
     </section>
 
     <article class="paper" id="paper" aria-live="polite">
-      <div class="mirror" id="mirror" aria-hidden="true">
-        <div class="memory">
-          <span class="memory-number" id="memoryNumber">I</span>
-          <span class="memory-line" id="memoryLine"></span>
-        </div>
-      </div>
+      <div class="mirror" id="mirror" aria-hidden="true"></div>
       <p class="typed-text" id="typedText"></p>
       <button class="look-button" id="lookButton" hidden>انظر عن قرب</button>
     </article>
   </main>
+
+  <section class="memory-screen" id="memoryScreen" aria-live="polite" aria-hidden="true">
+    <span class="memory-number" id="memoryNumber">I</span>
+    <span class="memory-line" id="memoryLine"></span>
+  </section>
 
   <section class="final" id="final" aria-label="النهاية">
     <div class="final-content">
@@ -648,6 +637,7 @@
     const envelope = document.getElementById('envelope');
     const paper = document.getElementById('paper');
     const mirror = document.getElementById('mirror');
+    const memoryScreen = document.getElementById('memoryScreen');
     const memoryNumber = document.getElementById('memoryNumber');
     const memoryLine = document.getElementById('memoryLine');
     const typedText = document.getElementById('typedText');
@@ -728,6 +718,8 @@
       opening.className = 'opening';
       envelope.className = 'envelope';
       mirror.className = 'mirror';
+      memoryScreen.classList.remove('show');
+      memoryScreen.setAttribute('aria-hidden', 'true');
       typedText.textContent = '';
       lookButton.hidden = true;
       finalText.textContent = '';
@@ -767,11 +759,15 @@
       setProgress(Math.min(memoryIndex + 1, 4));
 
       mirror.classList.add('zoom');
+      memoryScreen.classList.add('show');
+      memoryScreen.setAttribute('aria-hidden', 'false');
       await wait(1050);
       await typeText(memoryLine, memory.line, 46);
       await wait(1800);
 
       mirror.classList.remove('zoom');
+      memoryScreen.classList.remove('show');
+      memoryScreen.setAttribute('aria-hidden', 'true');
       await wait(1050);
 
       if (memoryIndex < memories.length - 1) {
