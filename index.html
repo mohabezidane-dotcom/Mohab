@@ -3,286 +3,645 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f0e2">
-  <title>حكاية الخريطة</title>
+  <meta name="theme-color" content="#09090a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><circle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%23ef1b24%22/><path d=%22M32 10l5 16 17 1-14 10 5 17-13-9-13 9 5-17-14-10 17-1z%22 fill=%22%234c0508%22/></svg>">
+  <title>The Unknown Message</title>
   <style>
     :root {
-      color-scheme: light;
-      --ink: #263b32;
-      --muted: #718078;
-      --paper: #fffdf7;
-      --green: #2f6651;
-      --green-dark: #234b3c;
-      --gold: #d7a94b;
-      --line: #e8e1d2;
+      --red: #ef1b24;
+      --red-dark: #790810;
+      --ink: #09090a;
+      --paper: #e8e1d2;
+      --paper-dark: #bdb29d;
     }
 
     * { box-sizing: border-box; }
 
+    html, body { width: 100%; min-height: 100%; }
+
     body {
       min-height: 100vh;
       margin: 0;
-      display: grid;
-      place-items: center;
-      padding: 28px 16px;
-      color: var(--ink);
-      background:
-        radial-gradient(ellipse at 12% 10%, #e7eedf 0, transparent 34%),
-        radial-gradient(ellipse at 90% 85%, #f0dfb8 0, transparent 30%),
-        #f6f0e2;
+      overflow: hidden;
+      color: #f4f0e8;
+      background: #080809;
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
     }
 
-    .card {
-      width: min(100%, 560px);
-      padding: clamp(24px, 6vw, 48px);
-      border: 1px solid rgba(97, 91, 66, .12);
-      border-radius: 28px;
-      background: rgba(255, 253, 247, .94);
-      box-shadow: 0 24px 70px rgba(58, 68, 51, .12);
-      text-align: center;
+    .background {
+      position: fixed;
+      inset: -20%;
+      z-index: -3;
+      background:
+        radial-gradient(circle at 72% 28%, rgba(178, 13, 24, .14), transparent 18%),
+        radial-gradient(circle at 18% 82%, rgba(130, 8, 16, .12), transparent 22%),
+        linear-gradient(135deg, #080809 0%, #111113 48%, #060607 100%);
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+
+    .background::before,
+    .background::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    .background::before {
+      opacity: .38;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.5) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(239,27,36,.38) 0 1px, transparent 1.5px);
+      background-size: 91px 91px, 137px 137px;
+      background-position: 0 0, 32px 41px;
+      animation: particles 24s linear infinite;
+    }
+
+    .background::after {
+      background:
+        repeating-linear-gradient(115deg, transparent 0 110px, rgba(255,255,255,.018) 111px 112px),
+        radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,.78) 78%);
+    }
+
+    .red-lines {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .red-lines i {
+      position: absolute;
+      display: block;
+      width: 38vw;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(239,27,36,.8), transparent);
+      transform-origin: center;
+      filter: drop-shadow(0 0 7px rgba(239,27,36,.35));
+      animation: lineMove 8s ease-in-out infinite alternate;
+    }
+
+    .red-lines i:nth-child(1) { top: 18%; right: -8%; transform: rotate(-19deg); }
+    .red-lines i:nth-child(2) { top: 56%; left: -12%; transform: rotate(24deg); animation-delay: -3s; }
+    .red-lines i:nth-child(3) { bottom: 12%; right: 8%; transform: rotate(-42deg); animation-delay: -5s; }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      opacity: .055;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      perspective: 1200px;
     }
 
     .eyebrow {
-      margin: 0 0 12px;
-      color: var(--green);
-      font-size: .82rem;
-      font-weight: 700;
-      letter-spacing: .08em;
-    }
-
-    h1 {
+      position: fixed;
+      top: 28px;
+      left: 32px;
+      z-index: 5;
       margin: 0;
-      font-size: clamp(2rem, 8vw, 3rem);
-      line-height: 1.2;
+      color: rgba(255,255,255,.48);
+      font: 700 11px/1.2 monospace;
+      letter-spacing: .22em;
+      text-transform: uppercase;
     }
 
-    .intro {
-      margin: 14px auto 26px;
-      max-width: 38ch;
-      color: var(--muted);
-      line-height: 1.9;
+    .chapter {
+      position: fixed;
+      top: 28px;
+      right: 32px;
+      z-index: 5;
+      color: var(--red);
+      font: 800 11px/1.2 monospace;
+      letter-spacing: .18em;
     }
 
-    .link-button, .submit-button {
-      display: inline-flex;
-      min-height: 50px;
+    .envelope {
+      position: relative;
+      width: min(440px, 74vw);
+      aspect-ratio: 1.45;
+      cursor: pointer;
+      transition: transform .8s cubic-bezier(.2,.8,.2,1), opacity .8s ease, filter .8s ease;
+      filter: drop-shadow(0 30px 38px rgba(0,0,0,.55));
+      transform-style: preserve-3d;
+    }
+
+    .envelope:hover { transform: translateY(-8px) scale(1.015); }
+    .envelope.opening { pointer-events: none; transform: translateY(-18px) scale(.92); }
+    .envelope.hidden { opacity: 0; transform: scale(.72); filter: blur(8px); pointer-events: none; }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(255,255,255,.08);
+      background: linear-gradient(145deg, #29272a, #171719);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .env-side-left,
+    .env-side-right,
+    .env-bottom {
+      position: absolute;
+      inset: 0;
+    }
+
+    .env-side-left { background: #1d1c1f; clip-path: polygon(0 0, 50% 50%, 0 100%); }
+    .env-side-right { background: #222125; clip-path: polygon(100% 0, 50% 50%, 100% 100%); }
+    .env-bottom { background: #29272b; clip-path: polygon(0 100%, 50% 50%, 100% 100%); }
+
+    .env-flap {
+      position: absolute;
+      z-index: 3;
+      inset: 0 0 50%;
+      background: linear-gradient(145deg, #343135, #1d1c20);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: 50% 0;
+      transition: transform 1s cubic-bezier(.65,0,.35,1);
+    }
+
+    .envelope.opening .env-flap { transform: rotateX(180deg); }
+
+    .seal {
+      position: absolute;
+      z-index: 5;
+      left: 50%;
+      bottom: 27%;
+      width: clamp(64px, 13vw, 88px);
+      aspect-ratio: 1;
+      border: 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 38% 32%, #ff5a61 0 5%, transparent 6%),
+        radial-gradient(circle, #d81720 0 52%, #8d0911 54% 64%, #59050a 66%);
+      box-shadow: 0 8px 18px rgba(0,0,0,.55), 0 0 28px rgba(239,27,36,.16);
+      transform: translate(-50%, 50%);
+      color: #2a0608;
+      cursor: pointer;
+      font: 900 clamp(24px, 5vw, 36px)/1 Georgia, serif;
+      transition: transform .22s ease, filter .22s ease;
+    }
+
+    .seal::before,
+    .seal::after {
+      content: "";
+      position: absolute;
+      inset: 17%;
+      border: 2px solid rgba(55,2,6,.55);
+      border-radius: 50%;
+    }
+
+    .seal::after { inset: 31%; border: 0; background: #4c0508; clip-path: polygon(50% 0,61% 35%,100% 35%,68% 57%,79% 100%,50% 72%,21% 100%,32% 57%,0 35%,39% 35%); }
+    .seal:hover { transform: translate(-50%, 50%) scale(1.08) rotate(-5deg); filter: brightness(1.12); }
+
+    .env-label {
+      position: absolute;
+      z-index: 6;
+      left: 50%;
+      bottom: -58px;
+      transform: translateX(-50%);
+      margin: 0;
+      color: rgba(255,255,255,.54);
+      white-space: nowrap;
+      font-size: 12px;
+      letter-spacing: .18em;
+      transition: opacity .3s;
+    }
+
+    .paper {
+      position: absolute;
+      z-index: 10;
+      width: min(520px, calc(100vw - 40px));
+      height: min(650px, calc(100vh - 70px));
+      padding: 48px clamp(28px, 6vw, 70px);
+      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      padding: 0 24px;
-      border: 0;
-      border-radius: 999px;
-      background: var(--green);
-      color: white;
-      font: inherit;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background .2s ease, transform .2s ease;
+      opacity: 0;
+      visibility: hidden;
+      color: #171719;
+      background:
+        linear-gradient(rgba(77,68,54,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(77,68,54,.018) 1px, transparent 1px),
+        #e8e1d2;
+      background-size: 18px 18px, 18px 18px, auto;
+      box-shadow: 0 35px 70px rgba(0,0,0,.7);
+      transform: translateY(100px) scale(.74) rotateX(20deg);
+      transform-origin: 50% 100%;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+      transition:
+        opacity .8s ease,
+        transform 1.15s cubic-bezier(.2,.8,.2,1),
+        visibility 0s linear .8s;
     }
 
-    .link-button:hover, .submit-button:hover {
-      transform: translateY(-2px);
-      background: var(--green-dark);
+    .paper.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1) rotateX(0);
+      transition:
+        opacity .8s ease,
+        transform 1.15s cubic-bezier(.2,.8,.2,1),
+        visibility 0s;
     }
 
-    .link-button:focus-visible, .submit-button:focus-visible, input:focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 3px;
+    .paper.folded { transform: translateY(200px) scale(.55) rotateX(20deg); opacity: 0; }
+
+    .paper::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(90,78,59,.24);
+      pointer-events: none;
     }
 
-    .story, .map-wrap { margin-top: 30px; }
-
-    .story {
-      min-height: 94px;
-      padding: 20px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: #fbf8ef;
-      color: #485b50;
-      font-size: 1.05rem;
-      line-height: 2;
-      text-align: right;
-    }
-
-    .story:empty { display: none; }
-
-    .password-panel {
-      margin-top: 24px;
-      animation: rise .45s ease both;
-    }
-
-    .password-panel[hidden], .map-wrap[hidden] { display: none; }
-
-    .password-panel p { margin: 0 0 14px; }
-
-    .password-form {
-      display: flex;
-      gap: 10px;
-      max-width: 410px;
-      margin: 0 auto;
-    }
-
-    input {
-      min-width: 0;
-      flex: 1;
-      padding: 0 16px;
-      border: 1px solid #dcd7c9;
-      border-radius: 14px;
-      background: white;
-      color: var(--ink);
-      font: inherit;
-    }
-
-    .submit-button { min-height: 48px; padding-inline: 20px; }
-
-    .message {
-      min-height: 24px;
-      margin: 10px 0 0;
-      color: #a53b32;
-      font-size: .9rem;
-    }
-
-    .map-wrap {
+    .mirror {
+      position: relative;
+      width: min(250px, 48vw);
+      aspect-ratio: 3 / 4;
+      margin: 8px auto 34px;
+      border: 12px solid #4a1a1d;
+      outline: 2px solid #17090a;
+      border-radius: 48% 48% 42% 42% / 40% 40% 54% 54%;
       overflow: hidden;
-      border: 1px solid #e1d2ad;
-      border-radius: 22px;
-      background: #f3e5bf;
-      box-shadow: 0 12px 30px rgba(90, 73, 38, .12);
-      animation: rise .55s ease both;
+      background:
+        linear-gradient(128deg, transparent 35%, rgba(255,255,255,.12) 43%, transparent 50%),
+        radial-gradient(ellipse at 62% 20%, #5b6063 0%, #202224 21%, #0d0e0f 58%, #020203 100%);
+      box-shadow: inset 0 0 30px #000, 0 18px 24px rgba(0,0,0,.28), 0 0 30px rgba(147,17,25,.12);
+      transition: transform 1.2s cubic-bezier(.55,.05,.22,1), filter 1.2s ease;
+      cursor: pointer;
     }
 
-    .map-heading {
-      margin: 18px 12px 0;
-      color: #72552a;
-      font-size: 1.25rem;
+    .mirror::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.22) 46%, transparent 52%);
+      transform: translateX(-70%);
+      animation: shimmer 4.5s ease-in-out infinite;
     }
 
-    .map-note {
-      margin: 6px 12px 16px;
-      color: #88744e;
-      font-size: .9rem;
+    .mirror.zoom {
+      position: fixed;
+      z-index: 50;
+      width: 110vmax;
+      height: 110vmax;
+      max-width: none;
+      max-height: none;
+      left: 50%;
+      top: 50%;
+      margin: 0;
+      border: 0;
+      outline: 0;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(1.1);
+      background:
+        radial-gradient(circle at 62% 20%, rgba(255,255,255,.13), transparent 11%),
+        radial-gradient(circle, #24262a 0%, #101113 35%, #050506 68%, #000 100%);
+      box-shadow: none;
     }
 
-    .map-art { display: block; width: 100%; height: auto; }
-
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    .mirror-story {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      background: #050506;
+      transition: opacity .7s ease;
     }
 
-    @media (max-width: 420px) {
-      .password-form { flex-direction: column; }
-      input { min-height: 48px; }
+    .mirror.zoom .mirror-story { opacity: 1; }
+
+    .memory-number {
+      position: absolute;
+      top: 34%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: rgba(255,255,255,.18);
+      font: 900 clamp(80px, 18vw, 240px)/1 Georgia, serif;
+      direction: ltr;
+    }
+
+    .memory-line {
+      position: absolute;
+      bottom: 24%;
+      left: 50%;
+      width: min(620px, 68vw);
+      min-height: 130px;
+      transform: translateX(-50%);
+      text-align: center;
+      color: #f4ede3;
+      font: 700 clamp(24px, 5vw, 54px)/1.55 Georgia, "Times New Roman", serif;
+      text-shadow: 0 4px 22px #000;
+    }
+
+    .memory-line::after {
+      content: "";
+      display: block;
+      width: 70px;
+      height: 3px;
+      margin: 22px auto 0;
+      background: var(--red);
+      box-shadow: 0 0 18px rgba(239,27,36,.7);
+      transform: scaleX(0);
+      animation: lineIn .8s .4s ease forwards;
+    }
+
+    .look-button {
+      position: relative;
+      z-index: 3;
+      min-width: 190px;
+      height: 54px;
+      border: 1px solid #8d7f68;
+      background: transparent;
+      color: #2d2923;
+      cursor: pointer;
+      font: 800 13px/1 monospace;
+      letter-spacing: .2em;
+      transition: color .25s, background .25s, border-color .25s;
+    }
+
+    .look-button::before,
+    .look-button::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-style: solid;
+      border-color: var(--red);
+    }
+
+    .look-button::before { top: -4px; right: -4px; border-width: 2px 2px 0 0; }
+    .look-button::after { bottom: -4px; left: -4px; border-width: 0 0 2px 2px; }
+    .look-button:hover { color: #fff; background: #171719; border-color: #171719; }
+
+    .typed-text {
+      min-height: 82px;
+      width: 100%;
+      margin: 0 0 30px;
+      text-align: center;
+      color: #4a463f;
+      font: 600 clamp(15px, 2.5vw, 20px)/1.9 Georgia, "Times New Roman", serif;
+    }
+
+    .typed-text:empty { display: none; }
+
+    .final {
+      position: fixed;
+      z-index: 60;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      background: #070708;
+      transition: opacity 1.2s ease, visibility 0s linear 1.2s;
+    }
+
+    .final.show { opacity: 1; visibility: visible; transition: opacity 1.2s ease, visibility 0s; }
+
+    .final::before {
+      content: "";
+      position: absolute;
+      width: 42vmin;
+      height: 42vmin;
+      border: 1px solid rgba(239,27,36,.25);
+      transform: rotate(45deg);
+      animation: finalFrame 7s ease-in-out infinite alternate;
+    }
+
+    .final h1 {
+      position: relative;
+      max-width: 1100px;
+      margin: 0;
+      text-align: center;
+      text-wrap: balance;
+      color: #f2eee6;
+      font: 900 clamp(42px, 8vw, 108px)/1.04 Georgia, "Times New Roman", serif;
+      letter-spacing: -.055em;
+    }
+
+    .final h1::after {
+      content: "";
+      display: block;
+      width: 90px;
+      height: 5px;
+      margin: 32px auto 0;
+      background: var(--red);
+      box-shadow: 0 0 30px rgba(239,27,36,.5);
+    }
+
+    [hidden] { display: none !important; }
+
+    @keyframes drift {
+      0% { transform: translate3d(-2%, -1%, 0) rotate(-1deg) scale(1); }
+      100% { transform: translate3d(2%, 1.5%, 0) rotate(1deg) scale(1.08); }
+    }
+
+    @keyframes particles {
+      to { background-position: 91px 91px, -105px 178px; }
+    }
+
+    @keyframes lineMove {
+      0% { margin-right: -3%; opacity: .25; }
+      100% { margin-right: 8%; opacity: .8; }
+    }
+
+    @keyframes shimmer {
+      0%, 35% { transform: translateX(-70%); }
+      70%, 100% { transform: translateX(70%); }
+    }
+
+    @keyframes lineIn { to { transform: scaleX(1); } }
+    @keyframes finalFrame {
+      to { transform: rotate(135deg) scale(.82); border-color: rgba(239,27,36,.55); }
+    }
+
+    @media (max-width: 600px) {
+      .eyebrow { top: 18px; left: 18px; }
+      .chapter { top: 18px; right: 18px; }
+      .paper { height: calc(100vh - 88px); padding-inline: 24px; }
+      .mirror { width: min(210px, 55vw); margin-bottom: 28px; }
+      .memory-line { bottom: 18%; width: 82vw; }
+      .env-label { bottom: -48px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <p class="eyebrow">حكاية صغيرة لك</p>
-    <h1>جاهز تكتشف السر؟</h1>
-    <p class="intro">اضغط على الرابط، واقرأ الرسالة للنهاية، وبعدها افتح الخريطة.</p>
-    <a class="link-button" id="start-link" href="#story">ابدأ الحكاية <span aria-hidden="true">←</span></a>
+  <div class="background" aria-hidden="true"></div>
+  <div class="red-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
 
-    <p class="story" id="story" aria-live="polite"></p>
+  <main class="stage">
+    <p class="eyebrow">THE UNKNOWN MESSAGE</p>
+    <p class="chapter" id="chapter">CH. I</p>
 
-    <section class="password-panel" id="password-panel" aria-labelledby="password-title" hidden>
-      <p id="password-title">حلو! اكتب كلمة السر عشان تظهر الخريطة.</p>
-      <form class="password-form" id="password-form">
-        <label for="password" class="visually-hidden" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">كلمة السر</label>
-        <input id="password" name="password" type="password" placeholder="اكتب كلمة السر" autocomplete="off" required>
-        <button class="submit-button" type="submit">افتح الخريطة</button>
-      </form>
-      <p class="message" id="message" aria-live="polite"></p>
-    </section>
+    <button class="envelope" id="envelope" type="button" aria-label="افتح الظرف">
+      <span class="env-back"></span>
+      <span class="env-side-left"></span>
+      <span class="env-side-right"></span>
+      <span class="env-bottom"></span>
+      <span class="env-flap"></span>
+      <span class="seal" aria-hidden="true"></span>
+      <span class="env-label">اضغط على الختم</span>
+    </button>
 
-    <section class="map-wrap" id="map" aria-labelledby="map-title" hidden>
-      <h2 class="map-heading" id="map-title">وصلت للكنز!</h2>
-      <p class="map-note">كل مغامرة حلوة تبدأ بخطوة صغيرة</p>
-      <svg class="map-art" viewBox="0 0 520 290" role="img" aria-label="خريطة مرسومة فيها طريق متعرج ينتهي عند علامة الكنز">
-        <defs>
-          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1" fill="#b79b63" opacity=".24" />
-          </pattern>
-          <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#75552a" flood-opacity=".25" />
-          </filter>
-        </defs>
-        <rect width="520" height="290" fill="#f2e3bb" />
-        <rect width="520" height="290" fill="url(#dots)" />
-        <path d="M0 228 C74 205 85 247 148 232 S244 197 302 221 S414 259 520 221 L520 290 L0 290Z" fill="#d5dfbd" />
-        <path d="M0 64 C70 80 93 47 153 65 S250 88 300 60 S423 42 520 69" fill="none" stroke="#d7c89f" stroke-width="2" />
-        <path d="M20 115 C82 94 118 121 173 103 S280 83 331 106 S426 130 501 103" fill="none" stroke="#d7c89f" stroke-width="2" />
-        <path d="M37 181 C95 160 133 187 190 169 S287 147 348 173 S439 194 488 169" fill="none" stroke="#d7c89f" stroke-width="2" />
-        <path d="M74 224 C100 195 116 205 143 179 C167 156 203 174 222 147 C245 115 274 137 293 111 C317 78 342 109 366 88 C385 71 404 82 431 55" fill="none" stroke="#fff9e9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M74 224 C100 195 116 205 143 179 C167 156 203 174 222 147 C245 115 274 137 293 111 C317 78 342 109 366 88 C385 71 404 82 431 55" fill="none" stroke="#a87936" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round" />
-        <g fill="#78936b" opacity=".88">
-          <path d="M89 89l16-30 16 30z"/><path d="M105 91l13-24 13 24z"/><path d="M383 203l17-32 17 32z"/><path d="M400 204l13-25 13 25z"/>
-        </g>
-        <g fill="#85663c" font-family="Tahoma, Arial, sans-serif" font-size="13">
-          <text x="45" y="252">البداية</text><text x="390" y="39">الكنز</text><text x="284" y="247">طريقك الخاص</text>
-        </g>
-        <circle cx="74" cy="224" r="8" fill="#548169" stroke="#fff9e9" stroke-width="4" />
-        <g transform="translate(431 55)" filter="url(#shadow)">
-          <path d="M0 0c-13 0-22 10-22 22 0 17 22 38 22 38S22 39 22 22C22 10 13 0 0 0z" fill="#c44d3d" />
-          <circle cy="22" r="7" fill="#fff4d7" />
-          <path d="M-10 22h20M0 12v20" stroke="#b58c40" stroke-width="2" />
-        </g>
-        <g transform="translate(466 220)" fill="none" stroke="#987742" stroke-width="2">
-          <circle r="24"/><circle r="18"/><path d="M0-15v30M-15 0h30M0-20l-4 14 4-3 4 3z" fill="#987742"/>
-        </g>
-      </svg>
-    </section>
+    <article class="paper" id="paper" aria-live="polite">
+      <button class="mirror" id="mirror" type="button" aria-label="انظر في المرآة">
+        <span class="mirror-story" id="mirrorStory">
+          <span class="memory-number" id="memoryNumber">I</span>
+          <span class="memory-line" id="memoryLine"></span>
+        </span>
+      </button>
+      <p class="typed-text" id="typedText"></p>
+      <button class="look-button" id="lookButton">LOOK CLOSER</button>
+    </article>
   </main>
 
-  <script>
-    const startLink = document.getElementById('start-link');
-    const story = document.getElementById('story');
-    const passwordPanel = document.getElementById('password-panel');
-    const passwordForm = document.getElementById('password-form');
-    const passwordInput = document.getElementById('password');
-    const message = document.getElementById('message');
-    const map = document.getElementById('map');
-    const messageText = 'في مكان بعيد، كانت هناك خريطة تخبئ مفاجأة جميلة. اتبع الطريق بقلبك، وستجد شيئا يستحق الابتسامة.';
-    let typingTimer;
+  <section class="final" id="final" aria-label="النهاية">
+    <h1 id="finalText"></h1>
+  </section>
 
-    startLink.addEventListener('click', (event) => {
-      event.preventDefault();
-      if (typingTimer) return;
-      startLink.setAttribute('aria-disabled', 'true');
-      startLink.style.pointerEvents = 'none';
-      let index = 0;
-      const typeNext = () => {
-        story.textContent += Array.from(messageText)[index];
-        index += 1;
-        if (index < Array.from(messageText).length) {
-          typingTimer = window.setTimeout(typeNext, 42);
-        } else {
-          typingTimer = null;
-          passwordPanel.hidden = false;
-          passwordInput.focus();
-        }
-      };
-      typeNext();
+  <script>
+    const envelope = document.getElementById('envelope');
+    const paper = document.getElementById('paper');
+    const mirror = document.getElementById('mirror');
+    const mirrorStory = document.getElementById('mirrorStory');
+    const memoryNumber = document.getElementById('memoryNumber');
+    const memoryLine = document.getElementById('memoryLine');
+    const typedText = document.getElementById('typedText');
+    const lookButton = document.getElementById('lookButton');
+    const chapter = document.getElementById('chapter');
+    const finalScreen = document.getElementById('final');
+    const finalText = document.getElementById('finalText');
+
+    const memories = [
+      {
+        number: 'I',
+        line: 'كان الأخ الأكبر دائمًا يبحث عن طريقه وحده.',
+        text: 'قبل المأساة، كانت العلاقة بينهم بسيطة ... أخ يعرف الطريق، وأخ يراه كنجم يضيء خلفه.'
+      },
+      {
+        number: 'II',
+        line: 'ليست كل القرارات تُصنع من مكان آمن.',
+        text: 'داخل العشيرة الكبرى، كان الثمن أعلى مما يمكن لولد أن يتحمله، وكانت الصمت ثمن البقاء.'
+      },
+      {
+        number: 'III',
+        line: 'الحب أحيانًا يرتدي وجه الغضب.',
+        text: 'كل جرح تركه إيتاتشي كان جزءًا من سر حمله وحده، حتى لا يحمل ساسكي ثقلًا أكبر.'
+      },
+      {
+        number: 'IV',
+        line: 'لم يكن الطريق الذي اختارته أنت، بل الطريق الذي فُرض عليه.',
+        text: 'دخل ساسكي في الظلام ليهزم من ظنه عدوه، بينما كان العدو الحقيقي أكبر وأخفى مما كان يتخيل.'
+      },
+      {
+        number: 'V',
+        line: 'المرآة لا تكذب؛ هي لا ترى إلا ما تخفيه.',
+        text: 'عندما عرف ساسكي الحقيقة، تغير كل شيء. لم يكتشف سرًا فقط، بل اكتشف كم كان الأخ يحب أخاه.'
+      }
+    ];
+
+    let memoryIndex = 0;
+    let typingTimer = null;
+    let busy = false;
+
+    function typeText(element, text, speed = 38) {
+      return new Promise(resolve => {
+        element.textContent = '';
+        let i = 0;
+        const chars = Array.from(text);
+
+        const tick = () => {
+          element.textContent += chars[i];
+          i += 1;
+          if (i < chars.length) {
+            typingTimer = window.setTimeout(tick, speed);
+          } else {
+            typingTimer = null;
+            resolve();
+          }
+        };
+        tick();
+      });
+    }
+
+    envelope.addEventListener('click', async () => {
+      if (busy) return;
+      busy = true;
+      envelope.classList.add('opening');
+
+      await wait(900);
+      envelope.classList.add('hidden');
+      paper.classList.add('show');
+      chapter.textContent = 'MESSAGE';
+
+      await wait(800);
+      await typeText(typedText, 'خلف كل شخص تعرفه، مرآة تخفي الحقيقة.');
+      lookButton.hidden = false;
+      busy = false;
     });
 
-    passwordForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (passwordInput.value === 'Mond') {
-        message.textContent = '';
-        map.hidden = false;
-        passwordPanel.hidden = true;
-        map.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    lookButton.addEventListener('click', async () => {
+      if (busy) return;
+      busy = true;
+      typedText.textContent = '';
+      lookButton.hidden = true;
+
+      const memory = memories[memoryIndex];
+      memoryNumber.textContent = memory.number;
+      memoryLine.textContent = memory.line;
+      chapter.textContent = `MEMORY ${memory.number}`;
+
+      mirror.classList.add('zoom');
+      await wait(1050);
+      await typeText(memoryLine, memory.line, 55);
+
+      await wait(1800);
+      mirror.classList.remove('zoom');
+      await wait(1050);
+
+      if (memoryIndex < memories.length - 1) {
+        await typeText(typedText, memory.text);
+        lookButton.textContent = 'LOOK CLOSER';
+        lookButton.hidden = false;
+        memoryIndex += 1;
+        busy = false;
       } else {
-        message.textContent = 'كلمة السر غير صحيحة، حاول مرة ثانية.';
-        passwordInput.select();
+        typedText.textContent = '';
+        await wait(500);
+        paper.classList.add('folded');
+        await wait(900);
+        paper.classList.remove('show', 'folded');
+        envelope.classList.remove('hidden');
+        envelope.classList.add('hidden');
+        await wait(900);
+        finalScreen.classList.add('show');
+        await typeText(finalText, 'أحيانًا لكي تفهم شخصًا، عليك أن تنظر إلى ما كان يخفيه وراءه.', 70);
       }
     });
+
+    function wait(ms) {
+      return new Promise(resolve => window.setTimeout(resolve, ms));
+    }
   </script>
 </body>
 </html>
