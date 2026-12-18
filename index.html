@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f0e2">
+  <title>حكاية الخريطة</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #263b32;
+      --muted: #718078;
+      --paper: #fffdf7;
+      --green: #2f6651;
+      --green-dark: #234b3c;
+      --gold: #d7a94b;
+      --line: #e8e1d2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 10%, #e7eedf 0, transparent 34%),
+        radial-gradient(ellipse at 90% 85%, #f0dfb8 0, transparent 30%),
+        #f6f0e2;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    .card {
+      width: min(100%, 560px);
+      padding: clamp(24px, 6vw, 48px);
+      border: 1px solid rgba(97, 91, 66, .12);
+      border-radius: 28px;
+      background: rgba(255, 253, 247, .94);
+      box-shadow: 0 24px 70px rgba(58, 68, 51, .12);
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--green);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 8vw, 3rem);
+      line-height: 1.2;
+    }
+
+    .intro {
+      margin: 14px auto 26px;
+      max-width: 38ch;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    .link-button, .submit-button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--green);
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .link-button:hover, .submit-button:hover {
+      transform: translateY(-2px);
+      background: var(--green-dark);
+    }
+
+    .link-button:focus-visible, .submit-button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .story, .map-wrap { margin-top: 30px; }
+
+    .story {
+      min-height: 94px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fbf8ef;
+      color: #485b50;
+      font-size: 1.05rem;
+      line-height: 2;
+      text-align: right;
+    }
+
+    .story:empty { display: none; }
+
+    .password-panel {
+      margin-top: 24px;
+      animation: rise .45s ease both;
+    }
+
+    .password-panel[hidden], .map-wrap[hidden] { display: none; }
+
+    .password-panel p { margin: 0 0 14px; }
+
+    .password-form {
+      display: flex;
+      gap: 10px;
+      max-width: 410px;
+      margin: 0 auto;
+    }
+
+    input {
+      min-width: 0;
+      flex: 1;
+      padding: 0 16px;
+      border: 1px solid #dcd7c9;
+      border-radius: 14px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .submit-button { min-height: 48px; padding-inline: 20px; }
+
+    .message {
+      min-height: 24px;
+      margin: 10px 0 0;
+      color: #a53b32;
+      font-size: .9rem;
+    }
+
+    .map-wrap {
+      overflow: hidden;
+      border: 1px solid #e1d2ad;
+      border-radius: 22px;
+      background: #f3e5bf;
+      box-shadow: 0 12px 30px rgba(90, 73, 38, .12);
+      animation: rise .55s ease both;
+    }
+
+    .map-heading {
+      margin: 18px 12px 0;
+      color: #72552a;
+      font-size: 1.25rem;
+    }
+
+    .map-note {
+      margin: 6px 12px 16px;
+      color: #88744e;
+      font-size: .9rem;
+    }
+
+    .map-art { display: block; width: 100%; height: auto; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 420px) {
+      .password-form { flex-direction: column; }
+      input { min-height: 48px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">حكاية صغيرة لك</p>
+    <h1>جاهز تكتشف السر؟</h1>
+    <p class="intro">اضغط على الرابط، واقرأ الرسالة للنهاية، وبعدها افتح الخريطة.</p>
+    <a class="link-button" id="start-link" href="#story">ابدأ الحكاية <span aria-hidden="true">←</span></a>
+
+    <p class="story" id="story" aria-live="polite"></p>
+
+    <section class="password-panel" id="password-panel" aria-labelledby="password-title" hidden>
+      <p id="password-title">حلو! اكتب كلمة السر عشان تظهر الخريطة.</p>
+      <form class="password-form" id="password-form">
+        <label for="password" class="visually-hidden" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">كلمة السر</label>
+        <input id="password" name="password" type="password" placeholder="اكتب كلمة السر" autocomplete="off" required>
+        <button class="submit-button" type="submit">افتح الخريطة</button>
+      </form>
+      <p class="message" id="message" aria-live="polite"></p>
+    </section>
+
+    <section class="map-wrap" id="map" aria-labelledby="map-title" hidden>
+      <h2 class="map-heading" id="map-title">وصلت للكنز!</h2>
+      <p class="map-note">كل مغامرة حلوة تبدأ بخطوة صغيرة</p>
+      <svg class="map-art" viewBox="0 0 520 290" role="img" aria-label="خريطة مرسومة فيها طريق متعرج ينتهي عند علامة الكنز">
+        <defs>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#b79b63" opacity=".24" />
+          </pattern>
+          <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#75552a" flood-opacity=".25" />
+          </filter>
+        </defs>
+        <rect width="520" height="290" fill="#f2e3bb" />
+        <rect width="520" height="290" fill="url(#dots)" />
+        <path d="M0 228 C74 205 85 247 148 232 S244 197 302 221 S414 259 520 221 L520 290 L0 290Z" fill="#d5dfbd" />
+        <path d="M0 64 C70 80 93 47 153 65 S250 88 300 60 S423 42 520 69" fill="none" stroke="#d7c89f" stroke-width="2" />
+        <path d="M20 115 C82 94 118 121 173 103 S280 83 331 106 S426 130 501 103" fill="none" stroke="#d7c89f" stroke-width="2" />
+        <path d="M37 181 C95 160 133 187 190 169 S287 147 348 173 S439 194 488 169" fill="none" stroke="#d7c89f" stroke-width="2" />
+        <path d="M74 224 C100 195 116 205 143 179 C167 156 203 174 222 147 C245 115 274 137 293 111 C317 78 342 109 366 88 C385 71 404 82 431 55" fill="none" stroke="#fff9e9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M74 224 C100 195 116 205 143 179 C167 156 203 174 222 147 C245 115 274 137 293 111 C317 78 342 109 366 88 C385 71 404 82 431 55" fill="none" stroke="#a87936" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round" />
+        <g fill="#78936b" opacity=".88">
+          <path d="M89 89l16-30 16 30z"/><path d="M105 91l13-24 13 24z"/><path d="M383 203l17-32 17 32z"/><path d="M400 204l13-25 13 25z"/>
+        </g>
+        <g fill="#85663c" font-family="Tahoma, Arial, sans-serif" font-size="13">
+          <text x="45" y="252">البداية</text><text x="390" y="39">الكنز</text><text x="284" y="247">طريقك الخاص</text>
+        </g>
+        <circle cx="74" cy="224" r="8" fill="#548169" stroke="#fff9e9" stroke-width="4" />
+        <g transform="translate(431 55)" filter="url(#shadow)">
+          <path d="M0 0c-13 0-22 10-22 22 0 17 22 38 22 38S22 39 22 22C22 10 13 0 0 0z" fill="#c44d3d" />
+          <circle cy="22" r="7" fill="#fff4d7" />
+          <path d="M-10 22h20M0 12v20" stroke="#b58c40" stroke-width="2" />
+        </g>
+        <g transform="translate(466 220)" fill="none" stroke="#987742" stroke-width="2">
+          <circle r="24"/><circle r="18"/><path d="M0-15v30M-15 0h30M0-20l-4 14 4-3 4 3z" fill="#987742"/>
+        </g>
+      </svg>
+    </section>
+  </main>
+
+  <script>
+    const startLink = document.getElementById('start-link');
+    const story = document.getElementById('story');
+    const passwordPanel = document.getElementById('password-panel');
+    const passwordForm = document.getElementById('password-form');
+    const passwordInput = document.getElementById('password');
+    const message = document.getElementById('message');
+    const map = document.getElementById('map');
+    const messageText = 'في مكان بعيد، كانت هناك خريطة تخبئ مفاجأة جميلة. اتبع الطريق بقلبك، وستجد شيئا يستحق الابتسامة.';
+    let typingTimer;
+
+    startLink.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (typingTimer) return;
+      startLink.setAttribute('aria-disabled', 'true');
+      startLink.style.pointerEvents = 'none';
+      let index = 0;
+      const typeNext = () => {
+        story.textContent += Array.from(messageText)[index];
+        index += 1;
+        if (index < Array.from(messageText).length) {
+          typingTimer = window.setTimeout(typeNext, 42);
+        } else {
+          typingTimer = null;
+          passwordPanel.hidden = false;
+          passwordInput.focus();
+        }
+      };
+      typeNext();
+    });
+
+    passwordForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (passwordInput.value === 'Mond') {
+        message.textContent = '';
+        map.hidden = false;
+        passwordPanel.hidden = true;
+        map.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        message.textContent = 'كلمة السر غير صحيحة، حاول مرة ثانية.';
+        passwordInput.select();
+      }
+    });
+  </script>
+</body>
+</html>
